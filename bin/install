@@ -1,0 +1,39 @@
+#!/bin/bash
+# Prepares this worktree: packages, the kernel build, and its own migrated sales-crm database.
+set -e
+
+if [ ! -f ./bin/install ]; then
+  echo "Please call from the project root"
+  exit 1
+fi
+
+set -a
+source .env
+set +a
+
+pnpm install
+pnpm build
+
+# The db service is shared by every worktree.
+# `--skip-install`: this script *is* install_cmd, so `mael env start` would re-enter it.
+STARTED=""
+stop_started() {
+  for svc in $STARTED; do
+    echo "Stopping $svc, started by the install script..."
+    mael env stop "$svc" || echo "WARNING: could not stop $svc; it is still running."
+  done
+}
+trap stop_started EXIT
+
+if ! pg_isready -q -h localhost -p "${DB_PORT}"; then
+  echo "Database not running, starting the Postgres container..."
+  mael env start db --skip-install
+  STARTED="db"
+fi
+# Docker publishes the port before Postgres accepts connections, so ask Postgres itself.
+until pg_isready -q -h localhost -p "${DB_PORT}"; do sleep 0.2; done
+
+# Creates sales_crm_<worktree> when it is missing, and the sales_crm role.
+(cd examples/sales-crm && pnpm exec cynderblok db migrate)
+
+echo "Install complete"
