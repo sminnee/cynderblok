@@ -1,0 +1,60 @@
+{
+  "name": "cynderblok",
+  "version": "0.1.0",
+  "description": "A framework for small, safe business apps on Postgres.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    "./db": {
+      "types": "./dist/db/index.d.ts",
+      "default": "./dist/db/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema/index.d.ts",
+      "default": "./dist/schema/index.js"
+    },
+    "./ops": {
+      "types": "./dist/ops/index.d.ts",
+      "default": "./dist/ops/index.js"
+    },
+    "./eslint": {
+      "types": "./dist/eslint/index.d.ts",
+      "default": "./dist/eslint/index.js"
+    }
+  },
+  "bin": {
+    "cynderblok": "./bin/cynderblok.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "sql"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@typescript-eslint/utils": "^8.74.0",
+    "drizzle-kit": "1.0.0-rc.6",
+    "pg": "^8.23.1"
+  },
+  "peerDependencies": {
+    "drizzle-orm": "1.0.0-rc.6",
+    "eslint": "^9.0.0 || ^10.0.0"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@typescript-eslint/rule-tester": "^8.74.0",
+    "drizzle-orm": "1.0.0-rc.6"
+  }
+}
