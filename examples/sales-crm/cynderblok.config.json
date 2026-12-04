@@ -1,0 +1,5 @@
+{
+  "name": "sales-crm",
+  "schema": "src/db/schema.ts",
+  "migrations": "migrations"
+}
