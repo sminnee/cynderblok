@@ -1,0 +1,1090 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "d0da4447-5443-4caf-9293-8ab2a7e331b0",
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "company"],
+      "writes": [
+        "s|tbl|public.company",
+        "n|tbl|public.company",
+        "e|tbl|public.company",
+        "n|rel|public.company",
+        "n|type|public.company",
+        "n|rel|public.company_pkey",
+        "n|rel|public.company_org_id_id_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "contact"],
+      "writes": [
+        "s|tbl|public.contact",
+        "n|tbl|public.contact",
+        "e|tbl|public.contact",
+        "n|rel|public.contact",
+        "n|type|public.contact",
+        "n|rel|public.contact_pkey",
+        "n|rel|public.contact_org_id_id_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "lead"],
+      "writes": [
+        "s|tbl|public.lead",
+        "n|tbl|public.lead",
+        "e|tbl|public.lead",
+        "n|rel|public.lead",
+        "n|type|public.lead",
+        "n|rel|public.lead_pkey",
+        "n|rel|public.lead_org_id_id_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "salesperson"],
+      "writes": [
+        "s|tbl|public.salesperson",
+        "n|tbl|public.salesperson",
+        "e|tbl|public.salesperson",
+        "n|rel|public.salesperson",
+        "n|type|public.salesperson",
+        "n|rel|public.salesperson_pkey",
+        "n|rel|public.salesperson_org_id_id_key"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "lead", "lead_access_level_idx"],
+      "writes": [
+        "s|idx|public.lead_access_level_idx",
+        "n|idx|public.lead_access_level_idx",
+        "e|idx|public.lead_access_level_idx",
+        "n|rel|public.lead_access_level_idx"
+      ],
+      "reads": ["n|tbl|public.lead", "n|sch|public", "n|col|public.lead.access_level"]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": ["index", "public", "salesperson", "salesperson_org_id_email_key"],
+      "writes": [
+        "s|idx|public.salesperson_org_id_email_key",
+        "n|idx|public.salesperson_org_id_email_key",
+        "e|idx|public.salesperson_org_id_email_key",
+        "n|rel|public.salesperson_org_id_email_key"
+      ],
+      "reads": ["n|tbl|public.salesperson", "n|sch|public", "n|col|public.salesperson.org_id"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "company"],
+      "writes": [
+        "s|fk|public.company.company_org_id_organization_id_fkey",
+        "n|fk|public.company.company_org_id_organization_id_fkey",
+        "e|fk|public.company.company_org_id_organization_id_fkey",
+        "n|con|public.company.company_org_id_organization_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.company",
+        "n|sch|public",
+        "n|tbl|kernel.organization",
+        "n|sch|kernel",
+        "n|col|public.company.org_id",
+        "n|col|kernel.organization.id",
+        "e|uniqueness|kernel.organization.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "company"],
+      "writes": [
+        "s|fk|public.company.company_org_id_owner_id_salesperson_org_id_id_fkey",
+        "n|fk|public.company.company_org_id_owner_id_salesperson_org_id_id_fkey",
+        "e|fk|public.company.company_org_id_owner_id_salesperson_org_id_id_fkey",
+        "n|con|public.company.company_org_id_owner_id_salesperson_org_id_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.company",
+        "n|sch|public",
+        "n|tbl|public.salesperson",
+        "n|sch|public",
+        "n|col|public.company.org_id",
+        "n|col|public.company.owner_id",
+        "n|col|public.salesperson.org_id",
+        "n|col|public.salesperson.id",
+        "e|uniqueness|public.salesperson.id.org_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "contact"],
+      "writes": [
+        "s|fk|public.contact.contact_org_id_organization_id_fkey",
+        "n|fk|public.contact.contact_org_id_organization_id_fkey",
+        "e|fk|public.contact.contact_org_id_organization_id_fkey",
+        "n|con|public.contact.contact_org_id_organization_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.contact",
+        "n|sch|public",
+        "n|tbl|kernel.organization",
+        "n|sch|kernel",
+        "n|col|public.contact.org_id",
+        "n|col|kernel.organization.id",
+        "e|uniqueness|kernel.organization.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "contact"],
+      "writes": [
+        "s|fk|public.contact.contact_org_id_company_id_company_org_id_id_fkey",
+        "n|fk|public.contact.contact_org_id_company_id_company_org_id_id_fkey",
+        "e|fk|public.contact.contact_org_id_company_id_company_org_id_id_fkey",
+        "n|con|public.contact.contact_org_id_company_id_company_org_id_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.contact",
+        "n|sch|public",
+        "n|tbl|public.company",
+        "n|sch|public",
+        "n|col|public.contact.org_id",
+        "n|col|public.contact.company_id",
+        "n|col|public.company.org_id",
+        "n|col|public.company.id",
+        "e|uniqueness|public.company.id.org_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "lead"],
+      "writes": [
+        "s|fk|public.lead.lead_org_id_organization_id_fkey",
+        "n|fk|public.lead.lead_org_id_organization_id_fkey",
+        "e|fk|public.lead.lead_org_id_organization_id_fkey",
+        "n|con|public.lead.lead_org_id_organization_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.lead",
+        "n|sch|public",
+        "n|tbl|kernel.organization",
+        "n|sch|kernel",
+        "n|col|public.lead.org_id",
+        "n|col|kernel.organization.id",
+        "e|uniqueness|kernel.organization.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "lead"],
+      "writes": [
+        "s|fk|public.lead.lead_org_id_contact_id_contact_org_id_id_fkey",
+        "n|fk|public.lead.lead_org_id_contact_id_contact_org_id_id_fkey",
+        "e|fk|public.lead.lead_org_id_contact_id_contact_org_id_id_fkey",
+        "n|con|public.lead.lead_org_id_contact_id_contact_org_id_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.lead",
+        "n|sch|public",
+        "n|tbl|public.contact",
+        "n|sch|public",
+        "n|col|public.lead.org_id",
+        "n|col|public.lead.contact_id",
+        "n|col|public.contact.org_id",
+        "n|col|public.contact.id",
+        "e|uniqueness|public.contact.id.org_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "lead"],
+      "writes": [
+        "s|fk|public.lead.lead_org_id_company_id_company_org_id_id_fkey",
+        "n|fk|public.lead.lead_org_id_company_id_company_org_id_id_fkey",
+        "e|fk|public.lead.lead_org_id_company_id_company_org_id_id_fkey",
+        "n|con|public.lead.lead_org_id_company_id_company_org_id_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.lead",
+        "n|sch|public",
+        "n|tbl|public.company",
+        "n|sch|public",
+        "n|col|public.lead.org_id",
+        "n|col|public.lead.company_id",
+        "n|col|public.company.org_id",
+        "n|col|public.company.id",
+        "e|uniqueness|public.company.id.org_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "lead"],
+      "writes": [
+        "s|fk|public.lead.lead_org_id_owner_id_salesperson_org_id_id_fkey",
+        "n|fk|public.lead.lead_org_id_owner_id_salesperson_org_id_id_fkey",
+        "e|fk|public.lead.lead_org_id_owner_id_salesperson_org_id_id_fkey",
+        "n|con|public.lead.lead_org_id_owner_id_salesperson_org_id_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.lead",
+        "n|sch|public",
+        "n|tbl|public.salesperson",
+        "n|sch|public",
+        "n|col|public.lead.org_id",
+        "n|col|public.lead.owner_id",
+        "n|col|public.salesperson.org_id",
+        "n|col|public.salesperson.id",
+        "e|uniqueness|public.salesperson.id.org_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "salesperson"],
+      "writes": [
+        "s|fk|public.salesperson.salesperson_org_id_organization_id_fkey",
+        "n|fk|public.salesperson.salesperson_org_id_organization_id_fkey",
+        "e|fk|public.salesperson.salesperson_org_id_organization_id_fkey",
+        "n|con|public.salesperson.salesperson_org_id_organization_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.salesperson",
+        "n|sch|public",
+        "n|tbl|kernel.organization",
+        "n|sch|kernel",
+        "n|col|public.salesperson.org_id",
+        "n|col|kernel.organization.id",
+        "e|uniqueness|kernel.organization.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": ["table", "public", "company"],
+      "writes": [
+        "s|pol|public.company.tenant_rows",
+        "n|pol|public.company.tenant_rows",
+        "e|pol|public.company.tenant_rows"
+      ],
+      "reads": ["n|tbl|public.company", "n|sch|public", "e|rls|public.company"]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": ["table", "public", "company"],
+      "writes": [
+        "s|pol|public.company.tenant_isolation",
+        "n|pol|public.company.tenant_isolation",
+        "e|pol|public.company.tenant_isolation"
+      ],
+      "reads": ["n|tbl|public.company", "n|sch|public", "e|rls|public.company"]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": ["table", "public", "contact"],
+      "writes": [
+        "s|pol|public.contact.tenant_rows",
+        "n|pol|public.contact.tenant_rows",
+        "e|pol|public.contact.tenant_rows"
+      ],
+      "reads": ["n|tbl|public.contact", "n|sch|public", "e|rls|public.contact"]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": ["table", "public", "contact"],
+      "writes": [
+        "s|pol|public.contact.tenant_isolation",
+        "n|pol|public.contact.tenant_isolation",
+        "e|pol|public.contact.tenant_isolation"
+      ],
+      "reads": ["n|tbl|public.contact", "n|sch|public", "e|rls|public.contact"]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": ["table", "public", "lead"],
+      "writes": [
+        "s|pol|public.lead.tenant_rows",
+        "n|pol|public.lead.tenant_rows",
+        "e|pol|public.lead.tenant_rows"
+      ],
+      "reads": ["n|tbl|public.lead", "n|sch|public", "e|rls|public.lead"]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": ["table", "public", "lead"],
+      "writes": [
+        "s|pol|public.lead.tenant_isolation",
+        "n|pol|public.lead.tenant_isolation",
+        "e|pol|public.lead.tenant_isolation"
+      ],
+      "reads": ["n|tbl|public.lead", "n|sch|public", "e|rls|public.lead"]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": ["table", "public", "lead"],
+      "writes": [
+        "s|pol|public.lead.access_level",
+        "n|pol|public.lead.access_level",
+        "e|pol|public.lead.access_level"
+      ],
+      "reads": ["n|tbl|public.lead", "n|sch|public", "e|rls|public.lead"]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": ["table", "public", "salesperson"],
+      "writes": [
+        "s|pol|public.salesperson.tenant_rows",
+        "n|pol|public.salesperson.tenant_rows",
+        "e|pol|public.salesperson.tenant_rows"
+      ],
+      "reads": ["n|tbl|public.salesperson", "n|sch|public", "e|rls|public.salesperson"]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": ["table", "public", "salesperson"],
+      "writes": [
+        "s|pol|public.salesperson.tenant_isolation",
+        "n|pol|public.salesperson.tenant_isolation",
+        "e|pol|public.salesperson.tenant_isolation"
+      ],
+      "reads": ["n|tbl|public.salesperson", "n|sch|public", "e|rls|public.salesperson"]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "company",
+      "isRlsEnabled": true,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "contact",
+      "isRlsEnabled": true,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "lead",
+      "isRlsEnabled": true,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "salesperson",
+      "isRlsEnabled": true,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "org_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "kernel.current_org_id()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "company_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "website",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "owner_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "org_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "kernel.current_org_id()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "contact_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "company_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "phone",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "org_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "kernel.current_org_id()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "access_level",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "lead_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "contact_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "company_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "owner_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'new'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "value",
+      "type": "numeric(12,2)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "salesperson",
+      "name": "org_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "kernel.current_org_id()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "salesperson",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "salesperson_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "salesperson",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "salesperson",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "lead_access_level_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "access_level",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "gin",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "salesperson",
+      "name": "salesperson_org_id_email_key",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "org_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "lower(\"email\")",
+          "isExpression": true,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "company_org_id_organization_id_fkey",
+      "nameExplicit": false,
+      "columns": ["org_id"],
+      "schemaTo": "kernel",
+      "tableTo": "organization",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "company_org_id_owner_id_salesperson_org_id_id_fkey",
+      "nameExplicit": false,
+      "columns": ["org_id", "owner_id"],
+      "schemaTo": "public",
+      "tableTo": "salesperson",
+      "columnsTo": ["org_id", "id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "contact_org_id_organization_id_fkey",
+      "nameExplicit": false,
+      "columns": ["org_id"],
+      "schemaTo": "kernel",
+      "tableTo": "organization",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "contact_org_id_company_id_company_org_id_id_fkey",
+      "nameExplicit": false,
+      "columns": ["org_id", "company_id"],
+      "schemaTo": "public",
+      "tableTo": "company",
+      "columnsTo": ["org_id", "id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "lead_org_id_organization_id_fkey",
+      "nameExplicit": false,
+      "columns": ["org_id"],
+      "schemaTo": "kernel",
+      "tableTo": "organization",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "lead_org_id_contact_id_contact_org_id_id_fkey",
+      "nameExplicit": false,
+      "columns": ["org_id", "contact_id"],
+      "schemaTo": "public",
+      "tableTo": "contact",
+      "columnsTo": ["org_id", "id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "lead_org_id_company_id_company_org_id_id_fkey",
+      "nameExplicit": false,
+      "columns": ["org_id", "company_id"],
+      "schemaTo": "public",
+      "tableTo": "company",
+      "columnsTo": ["org_id", "id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "lead_org_id_owner_id_salesperson_org_id_id_fkey",
+      "nameExplicit": false,
+      "columns": ["org_id", "owner_id"],
+      "schemaTo": "public",
+      "tableTo": "salesperson",
+      "columnsTo": ["org_id", "id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "salesperson",
+      "name": "salesperson_org_id_organization_id_fkey",
+      "nameExplicit": false,
+      "columns": ["org_id"],
+      "schemaTo": "kernel",
+      "tableTo": "organization",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "company_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "contact_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "lead_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "salesperson",
+      "name": "salesperson_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "company_org_id_id_key",
+      "nameExplicit": true,
+      "columns": ["org_id", "id"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "contact_org_id_id_key",
+      "nameExplicit": true,
+      "columns": ["org_id", "id"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "lead_org_id_id_key",
+      "nameExplicit": true,
+      "columns": ["org_id", "id"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "salesperson",
+      "name": "salesperson_org_id_id_key",
+      "nameExplicit": true,
+      "columns": ["org_id", "id"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "lead_access_level_check",
+      "value": "cardinality(access_level) > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "lead_status_check",
+      "value": "\"status\" in ('new', 'qualified', 'won', 'lost')",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "tenant_rows",
+      "as": "PERMISSIVE",
+      "for": "ALL",
+      "roles": ["public"],
+      "using": "true",
+      "withCheck": "true",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "company",
+      "name": "tenant_isolation",
+      "as": "RESTRICTIVE",
+      "for": "ALL",
+      "roles": ["public"],
+      "using": "org_id = kernel.current_org_id()",
+      "withCheck": "org_id = kernel.current_org_id()",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "tenant_rows",
+      "as": "PERMISSIVE",
+      "for": "ALL",
+      "roles": ["public"],
+      "using": "true",
+      "withCheck": "true",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "contact",
+      "name": "tenant_isolation",
+      "as": "RESTRICTIVE",
+      "for": "ALL",
+      "roles": ["public"],
+      "using": "org_id = kernel.current_org_id()",
+      "withCheck": "org_id = kernel.current_org_id()",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "tenant_rows",
+      "as": "PERMISSIVE",
+      "for": "ALL",
+      "roles": ["public"],
+      "using": "true",
+      "withCheck": "true",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "tenant_isolation",
+      "as": "RESTRICTIVE",
+      "for": "ALL",
+      "roles": ["public"],
+      "using": "org_id = kernel.current_org_id()",
+      "withCheck": "org_id = kernel.current_org_id()",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "lead",
+      "name": "access_level",
+      "as": "RESTRICTIVE",
+      "for": "ALL",
+      "roles": ["public"],
+      "using": "access_level && kernel.current_reach()",
+      "withCheck": "access_level && kernel.current_reach()",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "salesperson",
+      "name": "tenant_rows",
+      "as": "PERMISSIVE",
+      "for": "ALL",
+      "roles": ["public"],
+      "using": "true",
+      "withCheck": "true",
+      "entityType": "policies"
+    },
+    {
+      "schema": "public",
+      "table": "salesperson",
+      "name": "tenant_isolation",
+      "as": "RESTRICTIVE",
+      "for": "ALL",
+      "roles": ["public"],
+      "using": "org_id = kernel.current_org_id()",
+      "withCheck": "org_id = kernel.current_org_id()",
+      "entityType": "policies"
+    }
+  ]
+}
