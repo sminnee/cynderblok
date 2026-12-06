@@ -1,5 +1,5 @@
 /**
- * Owner-side operations: migrate, check and test databases. Scripts, tests and the
+ * Owner-side operations: migrate, check, generate, and test databases. Scripts, tests and the
  * `cynderblok` command use this entry; app source never does (the `app` lint config bans it).
  */
 import { randomBytes } from 'node:crypto';
@@ -15,6 +15,12 @@ import { applyHistory } from './migrations.ts';
 
 export type { CatalogReport, Violation } from './catalog.ts';
 export { MigrationError } from './migrations.ts';
+export {
+  generateMigration,
+  type GenerateOptions,
+  type GenerateResult,
+  type Hint,
+} from './generate.ts';
 
 /** The kernel's own migrations, shipped in the package. */
 export const KERNEL_MIGRATIONS_DIR = fileURLToPath(new URL('../../migrations', import.meta.url));
