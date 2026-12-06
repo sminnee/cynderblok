@@ -1,0 +1,28 @@
+# The dev env runs examples/sales-crm.
+services:
+  db:
+    shared: true
+    engine: docker
+    image: postgres:18-alpine
+    ports: [DB]
+    publish: ['${DB_PORT}:5432']
+    # The 18+ images keep PGDATA in /var/lib/postgresql/<major>/docker, under this volume.
+    volume: /var/lib/postgresql
+    env:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+# Installs packages, starts db if needed, and migrates this worktree's sales-crm database.
+install_cmd: bin/install
+
+# The Changes tab's Diff groups.
+diff_groups:
+  - name: Lockfiles
+    paths: [pnpm-lock.yaml]
+    collapsed: true
+  - name: Generated
+    paths: ['*.generated.ts']
+    collapsed: true
+  - name: Tests
+    paths: ['*.test.ts', '**/test/**']
+  - name: Docs
+    paths: ['docs/**', '*.md']
