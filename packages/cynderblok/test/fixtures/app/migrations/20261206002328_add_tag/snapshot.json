@@ -1,0 +1,240 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a2ffb90d-e2c7-44f2-9383-2842f6a6e48d",
+  "prevIds": [
+    "5b59962e-cc97-4191-8390-cb2ee8d756bc"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tag"
+      ],
+      "writes": [
+        "s|tbl|public.tag",
+        "n|tbl|public.tag",
+        "e|tbl|public.tag",
+        "n|rel|public.tag",
+        "n|type|public.tag",
+        "n|rel|public.tag_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tag",
+        "tag_tenant_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.tag_tenant_id_idx",
+        "n|idx|public.tag_tenant_id_idx",
+        "e|idx|public.tag_tenant_id_idx",
+        "n|rel|public.tag_tenant_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.tag",
+        "n|sch|public",
+        "n|col|public.tag.tenant_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tag"
+      ],
+      "writes": [
+        "s|fk|public.tag.tag_tenant_id_tenant_id_fkey",
+        "n|fk|public.tag.tag_tenant_id_tenant_id_fkey",
+        "e|fk|public.tag.tag_tenant_id_tenant_id_fkey",
+        "n|con|public.tag.tag_tenant_id_tenant_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tag",
+        "n|sch|public",
+        "n|tbl|cynderblok.tenant",
+        "n|sch|cynderblok",
+        "n|col|public.tag.tenant_id",
+        "n|col|cynderblok.tenant.id",
+        "e|uniqueness|cynderblok.tenant.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "tag"
+      ],
+      "writes": [
+        "s|pol|public.tag.tenant_rows",
+        "n|pol|public.tag.tenant_rows",
+        "e|pol|public.tag.tenant_rows"
+      ],
+      "reads": [
+        "n|tbl|public.tag",
+        "n|sch|public",
+        "e|rls|public.tag"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "tag"
+      ],
+      "writes": [
+        "s|pol|public.tag.tenant_isolation",
+        "n|pol|public.tag.tenant_isolation",
+        "e|pol|public.tag.tenant_isolation"
+      ],
+      "reads": [
+        "n|tbl|public.tag",
+        "n|sch|public",
+        "e|rls|public.tag"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tag",
+        "isRlsEnabled": true,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tag",
+        "name": "tenant_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "cynderblok.current_tenant_id()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tag",
+        "name": "label",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tag",
+        "name": "tag_tenant_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "tenant_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tag",
+        "name": "tag_tenant_id_tenant_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tenant_id"
+        ],
+        "schemaTo": "cynderblok",
+        "tableTo": "tenant",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "NO ACTION",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tag",
+        "name": "tag_pkey",
+        "columns": [
+          "label"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tag",
+        "name": "tenant_rows",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "true",
+        "withCheck": "true",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tag",
+        "name": "tenant_isolation",
+        "as": "RESTRICTIVE",
+        "for": "ALL",
+        "roles": [
+          "public"
+        ],
+        "using": "tenant_id = cynderblok.current_tenant_id()",
+        "withCheck": "tenant_id = cynderblok.current_tenant_id()",
+        "entityType": "policies"
+      }
+    }
+  ]
+}
