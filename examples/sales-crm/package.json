@@ -1,0 +1,14 @@
+{
+  "name": "sales-crm",
+  "private": true,
+  "type": "module",
+  "description": "A small sales CRM: the first Cynderblok example app.",
+  "scripts": {
+    "check": "cynderblok db migrate && cynderblok db check && cynderblok db generate --check",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "cynderblok": "workspace:^",
+    "drizzle-orm": "1.0.0-rc.6"
+  }
+}

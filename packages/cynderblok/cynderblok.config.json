@@ -1,0 +1,5 @@
+{
+  "name": "cynderblok",
+  "schema": "src/schema/cynderblok.ts",
+  "migrations": "migrations"
+}
